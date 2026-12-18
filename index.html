@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Ateliê Norte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho da loja -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Ateliê Norte">Ateliê Norte</a>
+      <span class="secure">Compra segura</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Indicador de etapas -->
+    <ol class="steps" aria-label="Etapas da compra">
+      <li class="done">Sacola</li>
+      <li class="current" aria-current="step">Dados e medidas</li>
+      <li>Pagamento</li>
+      <li>Confirmação</li>
+    </ol>
+
+    <div class="layout">
+
+      <!-- Coluna esquerda: formulários -->
+      <div class="col-main">
+
+        <section class="panel" aria-labelledby="t-cliente">
+          <h2 id="t-cliente">Seus dados</h2>
+          <div class="grid-2">
+            <div class="field"><label for="nome">Nome completo</label><input id="nome" type="text" autocomplete="name"></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"></div>
+            <div class="field"><label for="cep">CEP</label><input id="cep" type="text" inputmode="numeric" autocomplete="postal-code"></div>
+            <div class="field"><label for="endereco">Endereço de entrega</label><input id="endereco" type="text" autocomplete="street-address"></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="t-medidas">
+          <h2 id="t-medidas">Medidas corporais</h2>
+          <p class="hint">Usamos suas medidas para indicar o tamanho ideal de cada peça.</p>
+
+          <!-- Card de integração BodyCode -->
+          <div class="bodycode-card">
+            <h3>Importar minhas medidas com BodyCode</h3>
+            <p>
+              Gere um código de compartilhamento no seu perfil
+              <a href="https://bodycode.pages.dev" target="_blank" rel="noopener noreferrer">BodyCode</a>
+              e cole abaixo. Buscamos suas medidas atuais e preenchemos o formulário para você,
+              sem digitar nada.
+            </p>
+            <div class="bc-row">
+              <label class="sr-only" for="bc-code">Código de compartilhamento</label>
+              <input id="bc-code" type="text" placeholder="BC-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"
+                     autocomplete="off" spellcheck="false" aria-describedby="bc-status">
+              <button id="bc-btn" class="btn btn-dark" type="button">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label">Importar medidas</span>
+              </button>
+            </div>
+            <div id="bc-status" class="status" role="status" aria-live="polite" hidden></div>
+            <p id="bc-updated" class="updated" hidden></p>
+          </div>
+
+          <div class="grid-3">
+            <div class="field" data-key="bust"><label for="bust">Busto <small>cm</small></label><input id="bust" type="number" min="0" step="any" inputmode="decimal"><span class="tag">via BodyCode</span></div>
+            <div class="field" data-key="chest"><label for="chest">Tórax <small>cm</small></label><input id="chest" type="number" min="0" step="any" inputmode="decimal"><span class="tag">via BodyCode</span></div>
+            <div class="field" data-key="waist"><label for="waist">Cintura <small>cm</small></label><input id="waist" type="number" min="0" step="any" inputmode="decimal"><span class="tag">via BodyCode</span></div>
+            <div class="field" data-key="hip"><label for="hip">Quadril <small>cm</small></label><input id="hip" type="number" min="0" step="any" inputmode="decimal"><span class="tag">via BodyCode</span></div>
+            <div class="field" data-key="thigh"><label for="thigh">Coxa <small>cm</small></label><input id="thigh" type="number" min="0" step="any" inputmode="decimal"><span class="tag">via BodyCode</span></div>
+            <div class="field" data-key="shoeSize"><label for="shoeSize">Número do calçado <small>BR</small></label><input id="shoeSize" type="number" min="0" step="any" inputmode="decimal"><span class="tag">via BodyCode</span></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Coluna direita: resumo -->
+      <aside class="col-side">
+        <section class="panel summary" aria-labelledby="t-resumo">
+          <h2 id="t-resumo">Resumo do pedido</h2>
+          <ul id="items" class="items"></ul>
+
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+            <div><dt>Frete</dt><dd>Grátis</dd></div>
+            <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+          </dl>
+
+          <button id="finish-btn" class="btn btn-dark btn-block" type="button">Finalizar pedido</button>
+          <p id="finish-msg" class="status info" role="status" hidden>
+            Demonstração: nenhum pagamento foi processado e nenhum dado pessoal foi enviado.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Ateliê Norte é uma loja fictícia. Integração demonstrativa com a
+      <a href="https://bodycode.pages.dev" target="_blank" rel="noopener noreferrer">plataforma BodyCode</a>.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

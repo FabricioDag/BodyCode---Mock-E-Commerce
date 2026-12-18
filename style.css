@@ -1,0 +1,118 @@
+/* ===== Tokens ===== */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #1c1c1c;
+  --ink-soft: #5c5c5c;
+  --line: #e2e2de;
+  --tint: #efefeb;
+  --ok: #2f6b3f;
+  --err: #a1302b;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; }
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ===== Cabeçalho ===== */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { font: 400 26px/1 var(--serif); letter-spacing: .02em; text-decoration: none; }
+.secure { color: var(--ink-soft); font-size: 13px; }
+
+/* ===== Etapas ===== */
+.steps { display: flex; gap: 8px; list-style: none; margin: 28px 0; padding: 0; counter-reset: step; font-size: 14px; color: var(--ink-soft); overflow-x: auto; }
+.steps li { counter-increment: step; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; font-size: 12px; background: var(--surface); }
+.steps li + li::after { content: ""; order: -1; width: 28px; height: 1px; background: var(--line); }
+.steps .done::before { content: "✓"; background: var(--tint); }
+.steps .current { color: var(--ink); font-weight: 600; }
+.steps .current::before { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ===== Layout ===== */
+.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 28px; align-items: start; padding-bottom: 56px; }
+.col-main { display: grid; gap: 20px; }
+.col-side { position: sticky; top: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px; }
+.panel h2 { margin: 0 0 18px; font: 400 22px/1.2 var(--serif); }
+.hint { margin: -8px 0 18px; color: var(--ink-soft); }
+
+/* ===== Formulários ===== */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.field { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; }
+.field small { font-weight: 400; color: var(--ink-soft); }
+input { width: 100%; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; transition: border-color .15s, background .15s; }
+input:hover { border-color: #bdbdb7; }
+input:focus-visible { border-color: var(--ink); outline-offset: 0; }
+
+/* Campos preenchidos pelo BodyCode */
+.tag { display: none; position: absolute; top: 0; right: 0; font-size: 11px; color: var(--ink-soft); }
+.field.imported input { background: var(--tint); border-color: var(--ink); border-left-width: 4px; }
+.field.imported .tag { display: block; }
+
+/* ===== Card BodyCode ===== */
+.bodycode-card { background: var(--ink); color: #f1f1ee; border-radius: 6px; padding: 24px; }
+.bodycode-card h3 { margin: 0 0 8px; font: 400 20px/1.25 var(--serif); }
+.bodycode-card p { margin: 0 0 16px; color: #cfcfca; max-width: 62ch; }
+.bodycode-card a { color: #fff; }
+.bc-row { display: flex; gap: 10px; }
+.bc-row input { flex: 1; min-width: 0; background: #fff; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; border-color: #fff; }
+.bc-row input::placeholder { color: #8a8a85; }
+
+.status { margin: 14px 0 0; padding: 10px 12px; border-radius: 4px; font-size: 14px; background: #fff; border-left: 4px solid var(--ink); color: var(--ink); }
+.status.success { border-left-color: var(--ok); color: var(--ok); }
+.status.error { border-left-color: var(--err); color: var(--err); }
+.status.info { margin-top: 12px; background: var(--tint); }
+.updated { margin: 10px 0 0 !important; font-size: 13px; color: #cfcfca !important; }
+
+/* ===== Botões ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; font: 600 14px var(--sans); border: 1px solid var(--ink); border-radius: 4px; cursor: pointer; transition: background .15s, opacity .15s; }
+.btn-dark { background: var(--ink); color: #fff; }
+.bodycode-card .btn-dark { background: #fff; color: var(--ink); border-color: #fff; }
+.btn-dark:hover:not(:disabled) { background: #000; }
+.bodycode-card .btn-dark:hover:not(:disabled) { background: var(--tint); }
+.btn:disabled { opacity: .65; cursor: progress; }
+.btn-block { width: 100%; padding: 15px; font-size: 15px; margin-top: 20px; }
+.spinner { display: none; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+.btn.loading .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Resumo do pedido ===== */
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.thumb { width: 72px; height: 88px; border-radius: 4px; display: grid; place-items: center; }
+.thumb svg { width: 36px; height: 36px; fill: none; stroke: rgba(0,0,0,.45); stroke-width: 1.5; stroke-linejoin: round; }
+.item-name { margin: 0; font-weight: 600; }
+.item-meta { margin: 2px 0 0; font-size: 13px; color: var(--ink-soft); }
+.item-price { font-weight: 600; white-space: nowrap; }
+
+.totals { margin: 16px 0 0; }
+.totals div { display: flex; justify-content: space-between; padding: 5px 0; color: var(--ink-soft); }
+.totals dt, .totals dd { margin: 0; }
+.totals .grand { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font-size: 18px; font-weight: 600; }
+
+/* ===== Rodapé ===== */
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--ink-soft); }
+
+/* ===== Responsivo ===== */
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .col-side { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .panel { padding: 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .bc-row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition: none !important; }
+}
